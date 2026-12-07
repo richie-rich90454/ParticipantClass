@@ -19,5 +19,6 @@ public class StepChallenge {
         for (Participant participant:participants){
             System.out.println(participant);
         }
+        input.close();//since it is required by the rubric
     }
 }
