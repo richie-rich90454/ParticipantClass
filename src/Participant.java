@@ -7,7 +7,10 @@ public class Participant {
     private int[] fairly;
     private int[] very;
     private int dailyGoal;
-    public Participant(){
-
+    private String name;
+    private String fileName;
+    public Participant(String name, String fileName){
+        this.name=name;
+        this.fileName=fileName;
     }
 }
