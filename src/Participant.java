@@ -27,18 +27,20 @@ public class Participant {
                 this.totalActiveMinutes+=fairly[iterator];
                 very[iterator]=fileInput.nextInt();
                 this.totalActiveMinutes+=very[iterator];
-                iterator++;
-                String[] newDates=new String[dates.length+1];
-                int[] newFairly=new int[fairly.length+1];
-                int[] newVery=new int[very.length+1];
-                for (int i=0;i<iterator;i++){
-                    newDates[i]=dates[i];
-                    newFairly[i]=fairly[i];
-                    newVery[i]=very[i];
+                if (fileInput.hasNext()){
+                    iterator++;
+                    String[] newDates=new String[dates.length+1];
+                    int[] newFairly=new int[fairly.length+1];
+                    int[] newVery=new int[very.length+1];
+                    for (int i=0;i<iterator;i++){
+                        newDates[i]=dates[i];
+                        newFairly[i]=fairly[i];
+                        newVery[i]=very[i];
+                    }
+                    dates=newDates;
+                    fairly=newFairly;
+                    very=newVery;
                 }
-                dates=newDates;
-                fairly=newFairly;
-                very=newVery;
             }
         }
         catch (FileNotFoundException exception){
