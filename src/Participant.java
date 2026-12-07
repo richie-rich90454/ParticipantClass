@@ -64,21 +64,22 @@ public class Participant {
         return index;
     }
     public int getLongestStreak(){
-        int streak=0;
+        int longestStreak=1;
+        int currentStreak=1;
         for (int i=0;i<fairly.length;i++){
-            int tempStreak=streak;
+            currentStreak=longestStreak;
             if (fairly[i]+very[i]>=dailyGoal){
-                tempStreak++;
+                currentStreak++;
             }
             else{
-                tempStreak=0;
+                currentStreak=1;
             }
-            streak=Math.max(streak, tempStreak);
+            longestStreak=Math.max(longestStreak,currentStreak);
         }
-        return streak;
+        return longestStreak;
     }
     public String toString(){
-        String returnString="Stats for "+name+"\n";
+        String returnString="\nStats for "+name+"\n";
         returnString+="Days logged: ";
         returnString+=dates.length;
         returnString+="\nDays that hit the 30-minute goal: "+getGoalMeetDays();
@@ -86,7 +87,7 @@ public class Participant {
         returnString+="\nAverage active minutes per day: "+totalActiveMinutes/dates.length;
         int bestDayIndex=getBestDayIndex();
         returnString+="\nBest day: "+dates[bestDayIndex]+" with "+(fairly[bestDayIndex]+very[bestDayIndex])+" active minutes";
-        returnString+="\nLongest goal streak: "+getLongestStreak()+" days in a row";
+        returnString+="\nLongest goal streak: "+getLongestStreak()+" days in a row\n\n\n";
         return returnString;
     }
 }
