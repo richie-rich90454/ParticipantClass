@@ -17,7 +17,7 @@ public class Participant {
         this.very=new int[1];
         this.totalActiveMinutes=0;
         try{
-            File file=new File(fileName);
+            File file=new File("./src/"+fileName);
             Scanner fileInput=new Scanner(file);
             int iterator=0;
             while (fileInput.hasNext()){
