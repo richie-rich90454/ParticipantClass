@@ -17,5 +17,8 @@ public class StepChallenge {
             String dataFileName=input.nextLine();
             participants.add(new Participant(athleteName, dataFileName, dailyGoal));
         }
+        for (Participant participant:participants){
+            System.out.println(participant);
+        }
     }
 }

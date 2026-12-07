@@ -75,6 +75,7 @@ public class Participant {
             }
             streak=Math.max(streak, tempStreak);
         }
+        return streak;
     }
     public String toString(){
         String returnString="Stats for "+name+"\n";
@@ -85,7 +86,7 @@ public class Participant {
         returnString+="\nAverage active minutes per day: "+totalActiveMinutes/dates.length;
         int bestDayIndex=getBestDayIndex();
         returnString+="\nBest day: "+dates[bestDayIndex]+" with "+(fairly[bestDayIndex]+very[bestDayIndex])+" active minutes";
-
+        returnString+="\nLongest goal streak: "+getLongestStreak()+" days in a row";
         return returnString;
     }
 }
