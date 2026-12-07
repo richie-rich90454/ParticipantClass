@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
-public class Main{
+public class StepChallenge {
     public static void main(String[] args){
         Scanner input=new Scanner(System.in);
         System.out.print("Enter the daily goal for active minutes: ");
@@ -15,7 +15,7 @@ public class Main{
             String athleteName=input.nextLine();
             System.out.print("Entry "+(i+1)+" data file: ");
             String dataFileName=input.nextLine();
-            participants.add(new Participant(athleteName, dataFileName));
+            participants.add(new Participant(athleteName, dataFileName, dailyGoal));
         }
     }
 }

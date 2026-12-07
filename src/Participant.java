@@ -8,21 +8,25 @@ public class Participant {
     private int[] very;
     private int dailyGoal;
     private String name;
-    private String fileName;
-    public Participant(String name, String fileName){
+    private int totalActiveMinutes;
+    public Participant(String name, String fileName, int dailyGoal){
         this.name=name;
-        this.fileName=fileName;
         this.dates=new String[1];
         this.fairly=new int[1];
+        this.dailyGoal=dailyGoal;
         this.very=new int[1];
+        this.totalActiveMinutes=0;
         try{
             File file=new File(fileName);
             Scanner fileInput=new Scanner(file);
             int iterator=0;
             while (fileInput.hasNext()){
                 dates[iterator]=fileInput.next();
+                fileInput.nextInt();//for skipping lightlyActive so that it does not inflate the values
                 fairly[iterator]=fileInput.nextInt();
+                this.totalActiveMinutes+=fairly[iterator];
                 very[iterator]=fileInput.nextInt();
+                this.totalActiveMinutes+=very[iterator];
                 iterator++;
                 String[] newDates=new String[dates.length+1];
                 int[] newFairly=new int[fairly.length+1];
@@ -41,9 +45,47 @@ public class Participant {
             System.out.println("File not found");
         }
     }
+    public int getGoalMeetDays(){
+        int totalNumber=0;
+        for (int i=0;i<fairly.length;i++){
+            if (fairly[i]+very[i]>=dailyGoal){
+                totalNumber++;
+            }
+        }
+        return totalNumber;
+    }
+    public int getBestDayIndex(){
+        int index=0;
+        for (int i=0;i<fairly.length;i++){
+            if (fairly[i]+very[i]>=fairly[index]+very[index]){
+                index=i;
+            }
+        }
+        return index;
+    }
+    public int getLongestStreak(){
+        int streak=0;
+        for (int i=0;i<fairly.length;i++){
+            int tempStreak=streak;
+            if (fairly[i]+very[i]>=dailyGoal){
+                tempStreak++;
+            }
+            else{
+                tempStreak=0;
+            }
+            streak=Math.max(streak, tempStreak);
+        }
+    }
     public String toString(){
-        String returnString="Days logged: ";
+        String returnString="Stats for "+name+"\n";
+        returnString+="Days logged: ";
         returnString+=dates.length;
-        returnString+="\nDays that hit the 30-minute goal: "+very.length;
+        returnString+="\nDays that hit the 30-minute goal: "+getGoalMeetDays();
+        returnString+="\nTotal active minutes: "+totalActiveMinutes;
+        returnString+="\nAverage active minutes per day: "+totalActiveMinutes/dates.length;
+        int bestDayIndex=getBestDayIndex();
+        returnString+="\nBest day: "+dates[bestDayIndex]+" with "+(fairly[bestDayIndex]+very[bestDayIndex])+" active minutes";
+
+        return returnString;
     }
 }
