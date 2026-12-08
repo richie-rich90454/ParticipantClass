@@ -84,15 +84,15 @@ public class Participant {
         return longestStreak;
     }
     public String toString(){
-        String returnString="\nStats for "+name+"\n";
-        returnString+="Days logged: ";
+        String returnString=name+" \t\t\t- DATA FILE REPORT\n----------------------------------------------------";
+        returnString+="\n\tDays logged: ";
         returnString+=dates.length;
-        returnString+="\nDays that hit the 30-minute goal: "+getGoalMeetDays();
-        returnString+="\nTotal active minutes: "+totalActiveMinutes;
-        returnString+="\nAverage active minutes per day: "+(double)totalActiveMinutes/dates.length;
+        returnString+="\n\tDays that hit the 30-minute goal: "+getGoalMeetDays();
+        returnString+="\n\tTotal active minutes: "+totalActiveMinutes;
+        returnString+="\n\tAverage active minutes per day: "+(double)totalActiveMinutes/dates.length;
         int bestDayIndex=getBestDayIndex();
-        returnString+="\nBest day: "+dates[bestDayIndex]+" with "+(fairly[bestDayIndex]+very[bestDayIndex])+" active minutes";
-        returnString+="\nLongest goal streak: "+getLongestStreak()+" days in a row\n\n\n";
+        returnString+="\n\tBest day: "+dates[bestDayIndex]+" with "+(fairly[bestDayIndex]+very[bestDayIndex])+" active minutes";
+        returnString+="\n\tLongest goal streak: "+getLongestStreak()+" days in a row\n\n====================================================";
         return returnString;
     }
     public static String leagueReport(Participant[] participants){
