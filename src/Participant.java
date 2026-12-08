@@ -92,4 +92,39 @@ public class Participant {
         returnString+="\nLongest goal streak: "+getLongestStreak()+" days in a row\n\n\n";
         return returnString;
     }
+    public static String leagueReport(Participant[] participants){
+        String returnString="League Report: \nGoal days ";
+        returnString+="(goal="+participants[0].dailyGoal+" minutes): ";
+        int[] goalDayValues=new int[participants.length];
+        int championIndex=0;
+        for (int i=0;i<participants.length;i++){
+            goalDayValues[i]=participants[i].getGoalMeetDays();
+            returnString+=participants[i].name+" "+goalDayValues[i];
+            if (goalDayValues[i]>goalDayValues[championIndex]){
+                championIndex=i;
+            }
+        }
+        returnString+="\nChampion: "+participants[championIndex].name+" with "+participants[championIndex].getGoalMeetDays()+" goal days";
+        int[] totalMinutesArray=new int[participants[0].dates.length];
+        int totalMinutes=0;
+        int busiestDayIndex=0;
+        int quietestDayIndex=0;
+        for (int i=0;i<participants[0].dates.length;i++){
+            for (int j=0;j<participants.length;j++){
+                totalMinutesArray[i]+=participants[j].fairly[i];
+                totalMinutesArray[i]+=participants[j].very[i];
+            }
+            totalMinutes+=totalMinutesArray[i];
+            if (totalMinutesArray[i]>totalMinutesArray[busiestDayIndex]){
+                busiestDayIndex=i;
+            }
+            if (totalMinutesArray[i]<totalMinutesArray[quietestDayIndex]){
+                quietestDayIndex=i;
+            }
+        }
+        returnString+="\nBusiest league day: "+participants[0].dates[busiestDayIndex]+" with "+totalMinutesArray[busiestDayIndex]+" active minutes";
+        returnString+="\nQuietest league day: "+participants[0].dates[quietestDayIndex]+" with "+totalMinutesArray[quietestDayIndex]+" active minutes";
+        returnString+="\nLeague total: "+totalMinutes+" active minutes over "+participants[0].dates.length+" days";
+        return returnString;
+    }
 }
