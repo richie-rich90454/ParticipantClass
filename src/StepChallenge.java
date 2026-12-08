@@ -11,28 +11,28 @@ public class StepChallenge {
         input.nextLine();
         Participant[] participants=new Participant[entryCount];
         System.out.println();
-        String[] atheleteNames=new String[entryCount];
-        String[] dataFileNames=new String[entryCount];
+        String[] names=new String[entryCount];
+        String[] files =new String[entryCount];
         for (int i=0; i<entryCount; i++){
             System.out.print("Entry "+(i+1)+" athlete name: ");
-            atheleteNames[i]=input.nextLine();
+            names[i]=input.nextLine();
             System.out.print("Entry "+(i+1)+" data file: ");
-            dataFileNames[i]=input.nextLine();
+            files[i]=input.nextLine();
             boolean isFileValid=false;
             while (!isFileValid){
                 try{
-                    File file=new File("./src/"+dataFileNames[i]);
+                    File file=new File("./src/"+ files[i]);
                     Scanner fileReader=new Scanner(file);
                     isFileValid=true;
                 }
                 catch (FileNotFoundException exception){
                     System.out.print("File not found, please enter a valid file name: ");
-                    dataFileNames[i]=input.nextLine();
+                    files[i]=input.nextLine();
                 }
             }
         }
         for (int i=0;i<entryCount;i++){
-            participants[i]=new Participant(atheleteNames[i], dataFileNames[i], dailyGoal);
+            participants[i]=new Participant(names[i], files[i], dailyGoal);
         }
         for (Participant participant:participants){
             System.out.println(participant);

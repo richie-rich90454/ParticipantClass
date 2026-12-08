@@ -16,6 +16,7 @@ public class Participant {
         this.dailyGoal=dailyGoal;
         this.very=new int[1];
         this.totalActiveMinutes=0;
+        //only done to silence compile errors (wrong filename should be already filtered out by this point)
         try{
             File file=new File("./src/"+fileName);
             Scanner fileInput=new Scanner(file);
@@ -69,7 +70,6 @@ public class Participant {
         int longestStreak=1;
         int currentStreak=1;
         for (int i=0;i<fairly.length;i++){
-            currentStreak=longestStreak;
             if (fairly[i]+very[i]>=dailyGoal){
                 currentStreak++;
             }
@@ -86,7 +86,7 @@ public class Participant {
         returnString+=dates.length;
         returnString+="\nDays that hit the 30-minute goal: "+getGoalMeetDays();
         returnString+="\nTotal active minutes: "+totalActiveMinutes;
-        returnString+="\nAverage active minutes per day: "+totalActiveMinutes/dates.length;
+        returnString+="\nAverage active minutes per day: "+(double)totalActiveMinutes/dates.length;
         int bestDayIndex=getBestDayIndex();
         returnString+="\nBest day: "+dates[bestDayIndex]+" with "+(fairly[bestDayIndex]+very[bestDayIndex])+" active minutes";
         returnString+="\nLongest goal streak: "+getLongestStreak()+" days in a row\n\n\n";
