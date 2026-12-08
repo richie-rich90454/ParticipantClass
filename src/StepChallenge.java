@@ -4,10 +4,13 @@ import java.util.Scanner;
 public class StepChallenge {
     public static void main(String[] args){
         Scanner input=new Scanner(System.in);
+        System.out.println("====================================================\nSTEP CHALLENGE LEAGUE\n====================================================\n");
+
         System.out.print("Enter the daily goal for active minutes: ");
         int dailyGoal=input.nextInt();
         System.out.print("How many entries are in the league: ");
         int entryCount=input.nextInt();
+        System.out.println();
         input.nextLine();
         Participant[] participants=new Participant[entryCount];
         System.out.println();

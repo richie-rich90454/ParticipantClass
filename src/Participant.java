@@ -68,12 +68,16 @@ public class Participant {
     public int getLongestStreak(){
         int longestStreak=1;
         int currentStreak=1;
-        for (int i=0;i<fairly.length;i++){
+        if (fairly[0]+very[0]<dailyGoal){
+            longestStreak=0;
+            currentStreak=0;
+        }
+        for (int i=1;i<fairly.length;i++){
             if (fairly[i]+very[i]>=dailyGoal){
                 currentStreak++;
             }
             else{
-                currentStreak=1;
+                currentStreak=0;
             }
             longestStreak=Math.max(longestStreak,currentStreak);
         }
