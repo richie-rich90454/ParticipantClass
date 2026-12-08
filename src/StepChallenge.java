@@ -1,3 +1,5 @@
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
 public class StepChallenge {
     public static void main(String[] args){
@@ -9,12 +11,28 @@ public class StepChallenge {
         input.nextLine();
         Participant[] participants=new Participant[entryCount];
         System.out.println();
+        String[] atheleteNames=new String[entryCount];
+        String[] dataFileNames=new String[entryCount];
         for (int i=0; i<entryCount; i++){
             System.out.print("Entry "+(i+1)+" athlete name: ");
-            String athleteName=input.nextLine();
+            atheleteNames[i]=input.nextLine();
             System.out.print("Entry "+(i+1)+" data file: ");
-            String dataFileName=input.nextLine();
-            participants[i]=new Participant(athleteName, dataFileName, dailyGoal);
+            dataFileNames[i]=input.nextLine();
+            boolean isFileValid=false;
+            while (!isFileValid){
+                try{
+                    File file=new File("./src/"+dataFileNames[i]);
+                    Scanner fileReader=new Scanner(file);
+                    isFileValid=true;
+                }
+                catch (FileNotFoundException exception){
+                    System.out.print("File not found, please enter a valid file name: ");
+                    dataFileNames[i]=input.nextLine();
+                }
+            }
+        }
+        for (int i=0;i<entryCount;i++){
+            participants[i]=new Participant(atheleteNames[i], dataFileNames[i], dailyGoal);
         }
         for (Participant participant:participants){
             System.out.println(participant);

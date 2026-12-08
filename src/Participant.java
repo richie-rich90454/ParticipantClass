@@ -44,7 +44,7 @@ public class Participant {
             }
         }
         catch (FileNotFoundException exception){
-            System.out.println("File not found");
+            throw new RuntimeException(exception);
         }
     }
     public int getGoalMeetDays(){
