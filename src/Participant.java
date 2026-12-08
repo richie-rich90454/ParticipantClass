@@ -1,6 +1,5 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.util.Scanner;
 public class Participant {
     private String[] dates;
@@ -95,35 +94,35 @@ public class Participant {
     public static String leagueReport(Participant[] participants){
         String returnString="League Report: \nGoal days ";
         returnString+="(goal="+participants[0].dailyGoal+" minutes): ";
-        int[] goalDayValues=new int[participants.length];
+        int[] goalDays=new int[participants.length];
         int championIndex=0;
         for (int i=0;i<participants.length;i++){
-            goalDayValues[i]=participants[i].getGoalMeetDays();
-            returnString+=participants[i].name+" "+goalDayValues[i]+" ";
-            if (goalDayValues[i]>goalDayValues[championIndex]){
+            goalDays[i]=participants[i].getGoalMeetDays();
+            returnString+=participants[i].name+" "+ goalDays[i]+" ";
+            if (goalDays[i]> goalDays[championIndex]){
                 championIndex=i;
             }
         }
         returnString+="\nChampion: "+participants[championIndex].name+" with "+participants[championIndex].getGoalMeetDays()+" goal days";
-        int[] totalMinutesArray=new int[participants[0].dates.length];
+        int[] daily=new int[participants[0].dates.length];
         int totalMinutes=0;
         int busiestDayIndex=0;
         int quietestDayIndex=0;
         for (int i=0;i<participants[0].dates.length;i++){
             for (int j=0;j<participants.length;j++){
-                totalMinutesArray[i]+=participants[j].fairly[i];
-                totalMinutesArray[i]+=participants[j].very[i];
+                daily[i]+=participants[j].fairly[i];
+                daily[i]+=participants[j].very[i];
             }
-            totalMinutes+=totalMinutesArray[i];
-            if (totalMinutesArray[i]>totalMinutesArray[busiestDayIndex]){
+            totalMinutes+= daily[i];
+            if (daily[i]> daily[busiestDayIndex]){
                 busiestDayIndex=i;
             }
-            if (totalMinutesArray[i]<totalMinutesArray[quietestDayIndex]){
+            if (daily[i]< daily[quietestDayIndex]){
                 quietestDayIndex=i;
             }
         }
-        returnString+="\nBusiest league day: "+participants[0].dates[busiestDayIndex]+" with "+totalMinutesArray[busiestDayIndex]+" active minutes";
-        returnString+="\nQuietest league day: "+participants[0].dates[quietestDayIndex]+" with "+totalMinutesArray[quietestDayIndex]+" active minutes";
+        returnString+="\nBusiest league day: "+participants[0].dates[busiestDayIndex]+" with "+ daily[busiestDayIndex]+" active minutes";
+        returnString+="\nQuietest league day: "+participants[0].dates[quietestDayIndex]+" with "+ daily[quietestDayIndex]+" active minutes";
         returnString+="\nLeague total: "+totalMinutes+" active minutes over "+participants[0].dates.length+" days";
         return returnString;
     }
