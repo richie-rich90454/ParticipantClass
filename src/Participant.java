@@ -99,7 +99,7 @@ public class Participant {
         int championIndex=0;
         for (int i=0;i<participants.length;i++){
             goalDayValues[i]=participants[i].getGoalMeetDays();
-            returnString+=participants[i].name+" "+goalDayValues[i];
+            returnString+=participants[i].name+" "+goalDayValues[i]+" ";
             if (goalDayValues[i]>goalDayValues[championIndex]){
                 championIndex=i;
             }
