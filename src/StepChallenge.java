@@ -5,7 +5,6 @@ public class StepChallenge {
     public static void main(String[] args){
         Scanner input=new Scanner(System.in);
         System.out.println("====================================================\nSTEP CHALLENGE LEAGUE\n====================================================\n");
-
         System.out.print("Enter the daily goal for active minutes: ");
         int dailyGoal=input.nextInt();
         System.out.print("How many entries are in the league: ");
@@ -13,7 +12,6 @@ public class StepChallenge {
         System.out.println();
         input.nextLine();
         Participant[] participants=new Participant[entryCount];
-        System.out.println();
         String[] names=new String[entryCount];
         String[] files =new String[entryCount];
         for (int i=0; i<entryCount; i++){
