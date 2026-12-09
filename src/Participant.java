@@ -96,7 +96,7 @@ public class Participant {
         return returnString;
     }
     public static String leagueReport(Participant[] participants){
-        String returnString="====================================================\n\t\t\tLEAGUE REPORT\n----------------------------------------------------\n\tGoal days ";
+        String returnString="====================================================\n\t\t\t\t\tLEAGUE REPORT\n----------------------------------------------------\n\tGoal days ";
         returnString+="(goal="+participants[0].dailyGoal+" minutes): ";
         int[] goalDays=new int[participants.length];
         int championIndex=0;
