@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class StepChallenge {
     public static void main(String[] args){
         Scanner input=new Scanner(System.in);
-        System.out.println("====================================================\nSTEP CHALLENGE LEAGUE\n====================================================\n");
+        System.out.println("====================================================\n\t\t\tSTEP CHALLENGE LEAGUE\n====================================================\n");
         System.out.print("Enter the daily goal for active minutes: ");
         int dailyGoal=input.nextInt();
         System.out.print("How many entries are in the league: ");
