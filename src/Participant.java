@@ -84,7 +84,7 @@ public class Participant {
         return longestStreak;
     }
     public String toString(){
-        String returnString=name+" \t\t\t- DATA FILE REPORT\n----------------------------------------------------";
+        String returnString="\t\t\t"+name+" - DATA FILE REPORT\n----------------------------------------------------";
         returnString+="\n\tDays logged: ";
         returnString+=dates.length;
         returnString+="\n\tDays that hit the 30-minute goal: "+getGoalMeetDays();
@@ -96,7 +96,7 @@ public class Participant {
         return returnString;
     }
     public static String leagueReport(Participant[] participants){
-        String returnString="League Report: \nGoal days ";
+        String returnString="====================================================\nLEAGUE REPORT\n----------------------------------------------------\n\tGoal days ";
         returnString+="(goal="+participants[0].dailyGoal+" minutes): ";
         int[] goalDays=new int[participants.length];
         int championIndex=0;
@@ -107,7 +107,7 @@ public class Participant {
                 championIndex=i;
             }
         }
-        returnString+="\nChampion: "+participants[championIndex].name+" with "+participants[championIndex].getGoalMeetDays()+" goal days";
+        returnString+="\n\tChampion: "+participants[championIndex].name+" with "+participants[championIndex].getGoalMeetDays()+" goal days";
         int[] daily=new int[participants[0].dates.length];
         int totalMinutes=0;
         int busiestDayIndex=0;
@@ -125,9 +125,9 @@ public class Participant {
                 quietestDayIndex=i;
             }
         }
-        returnString+="\nBusiest league day: "+participants[0].dates[busiestDayIndex]+" with "+ daily[busiestDayIndex]+" active minutes";
-        returnString+="\nQuietest league day: "+participants[0].dates[quietestDayIndex]+" with "+ daily[quietestDayIndex]+" active minutes";
-        returnString+="\nLeague total: "+totalMinutes+" active minutes over "+participants[0].dates.length+" days";
+        returnString+="\n\tBusiest league day: "+participants[0].dates[busiestDayIndex]+" with "+ daily[busiestDayIndex]+" active minutes";
+        returnString+="\n\tQuietest league day: "+participants[0].dates[quietestDayIndex]+" with "+ daily[quietestDayIndex]+" active minutes";
+        returnString+="\n\tLeague total: "+totalMinutes+" active minutes over "+participants[0].dates.length+" days";
         return returnString;
     }
 }

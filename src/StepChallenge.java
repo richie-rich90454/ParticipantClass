@@ -32,6 +32,7 @@ public class StepChallenge {
                 }
             }
         }
+        System.out.println();
         for (int i=0;i<entryCount;i++){
             participants[i]=new Participant(names[i], files[i], dailyGoal);
         }
