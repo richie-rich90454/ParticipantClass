@@ -1,6 +1,8 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+//HashMap only for challenge parts (detecting duplicate dates and not logging further instances, which is only preserving the first entry of the date)
+import java.util.HashMap;
 public class Participant {
     private String[] dates;
     private int[] fairly;
@@ -15,31 +17,38 @@ public class Participant {
         this.dailyGoal=dailyGoal;
         this.very=new int[1];
         this.totalActiveMinutes=0;
+        HashMap<String, Integer> datesMap=new HashMap<String, Integer>();
         //only done to silence compile errors (wrong filename should be already filtered out by this point)
         try{
             File file=new File("./src/"+fileName);
             Scanner fileInput=new Scanner(file);
             int iterator=0;
             while (fileInput.hasNext()){
-                dates[iterator]=fileInput.next();
+                String date=fileInput.next();
                 fileInput.nextInt();//for skipping lightlyActive so that it does not inflate the values
-                fairly[iterator]=fileInput.nextInt();
-                this.totalActiveMinutes+=fairly[iterator];
-                very[iterator]=fileInput.nextInt();
-                this.totalActiveMinutes+=very[iterator];
-                if (fileInput.hasNext()){
-                    iterator++;
-                    String[] newDates=new String[dates.length+1];
-                    int[] newFairly=new int[fairly.length+1];
-                    int[] newVery=new int[very.length+1];
-                    for (int i=0;i<iterator;i++){
-                        newDates[i]=dates[i];
-                        newFairly[i]=fairly[i];
-                        newVery[i]=very[i];
+                int currentFairly=fileInput.nextInt();
+                int currentVery=fileInput.nextInt();
+                datesMap.put(date, datesMap.getOrDefault(date, 0)+1);
+                if (!(datesMap.getOrDefault(date, 0)>1)){
+                    dates[iterator]=date;
+                    fairly[iterator]=currentFairly;
+                    this.totalActiveMinutes+=fairly[iterator];
+                    very[iterator]=currentVery;
+                    this.totalActiveMinutes+=very[iterator];
+                    if (fileInput.hasNext()){
+                        iterator++;
+                        String[] newDates=new String[dates.length+1];
+                        int[] newFairly=new int[fairly.length+1];
+                        int[] newVery=new int[very.length+1];
+                        for (int i=0;i<iterator;i++){
+                            newDates[i]=dates[i];
+                            newFairly[i]=fairly[i];
+                            newVery[i]=very[i];
+                        }
+                        dates=newDates;
+                        fairly=newFairly;
+                        very=newVery;
                     }
-                    dates=newDates;
-                    fairly=newFairly;
-                    very=newVery;
                 }
             }
         }
